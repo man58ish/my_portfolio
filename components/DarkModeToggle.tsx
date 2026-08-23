@@ -1,52 +1,53 @@
-// components/DarkModeToggle.tsx
-'use client';
-import { useEffect, useState } from 'react';
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { Sun, Moon } from "lucide-react";
 
 export default function DarkModeToggle() {
-  const [dark, setDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Only run on client
-    const stored = localStorage.getItem('theme');
-    let isDark = false;
-    if (stored === 'dark') {
-      isDark = true;
-    } else if (!stored) {
-      isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    setDark(isDark);
-    if (isDark) {
-      document.documentElement.classList.add('dark');
+    setMounted(true);
+    const stored = localStorage.getItem("theme");
+    const activeDark = stored ? stored === "dark" : true; // Default dark
+    setIsDark(activeDark);
+    if (activeDark) {
+      document.documentElement.classList.add("dark");
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove("dark");
     }
   }, []);
 
-  const toggle = () => {
-    const newDark = !dark;
-    setDark(newDark);
-    if (newDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    if (nextDark) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
     } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
     }
   };
 
-  useEffect(() => setMounted(true), []);
-
-  // Only render the button after mount to avoid hydration mismatch
-  if (!mounted) return null;
+  if (!mounted) {
+    return <div className="w-9 h-9" />;
+  }
 
   return (
     <button
-      onClick={toggle}
-      className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-      aria-label="Toggle dark mode"
+      onClick={toggleTheme}
+      type="button"
+      title={isDark ? "Switch to Studio Light Mode" : "Switch to Deep Dark Mode"}
+      aria-label="Toggle Theme"
+      className="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-all cursor-pointer shadow-sm"
     >
-      {dark ? '🌙' : '☀️'}
+      {isDark ? (
+        <Sun className="w-4 h-4 text-amber-400" />
+      ) : (
+        <Moon className="w-4 h-4 text-slate-700" />
+      )}
     </button>
   );
 }

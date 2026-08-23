@@ -1,185 +1,42 @@
-/* styles/globals.css -- Tailwind v4 compatible */
+@import "tailwindcss";
 
-/* Base Reset (instead of @tailwind base/components) */
-@import "tailwindcss/preflight";
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Tailwind utilities (this includes utilities + components in v4) */
-@import "tailwindcss/utilities";
-
-/* ------------------------------
-	 Custom globals & utilities
-	 ------------------------------ */
-
-/* Design tokens / CSS variables */
-:root {
-	--bg: #ffffff;
-	--surface: #ffffff;
-	--muted: #64748b; /* slate-500 */
-	--text: #0f172a; /* slate-900 */
-	--accent: #2563eb; /* blue-600 */
-	--accent-dark: #1d4ed8;
-	--radius: 0.5rem;
-	--card-shadow: 0 6px 18px rgba(2,6,23,0.06);
-	--card-shadow-lg: 0 10px 40px rgba(2,6,23,0.12);
-	--nav-shadow: 0 4px 12px rgba(2,6,23,0.08);
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
 }
 
-/* Dark mode variables (applies when .dark is present) */
-.dark,
-:root.dark {
-	--bg: #0b1220;
-	--surface: #0b1220;
-	--muted: #94a3b8;
-	--text: #e6eef8;
-	--accent: #60a5fa;
-	--accent-dark: #3b82f6;
-	--card-shadow: 0 6px 18px rgba(2,6,23,0.45);
-	--card-shadow-lg: 0 10px 40px rgba(2,6,23,0.25);
-	--nav-shadow: 0 4px 12px rgba(0,0,0,0.3);
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Base element styles (lean - prefer Tailwind utilities for most cases) */
-html, body {
-	background-color: var(--bg);
-	color: var(--text);
+/* Studio Light Mode Background */
+html:not(.dark) body {
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* Small, reusable helpers */
-.container { max-width: 65rem; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
-.card {
-	background: var(--surface);
-	border-radius: var(--radius);
-	box-shadow: var(--card-shadow);
-	padding: 1.5rem;
-	border: 1px solid rgba(15,23,42,0.08);
-	transition: all 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
+/* Deep Cyber Dark Mode Background */
+html.dark body {
+  background-color: #020617;
+  color: #f8fafc;
 }
-.btn {
-	display: inline-flex; align-items: center; gap: 0.5rem;
-	background: var(--accent); color: #fff; padding: 0.625rem 1.25rem;
-	border-radius: var(--radius); font-weight: 600; font-size: 0.95rem;
-	transition: all 200ms cubic-bezier(0.2, 0.9, 0.2, 1);
-	cursor: pointer; border: none;
+
+/* Clean Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
-.btn:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.25); }
-.btn:focus { outline: 2px solid rgba(37,99,235,0.25); outline-offset: 2px; }
-
-.kicker { font-size: 0.875rem; color: var(--muted); }
-.lead { font-size: 1.125rem; color: var(--muted); line-height: 1.7; }
-
-/* Accessible focus ring for keyboard users */
-:focus { outline: 2px solid rgba(99,102,241,0.25); outline-offset: 2px; }
-
-/* Custom scrollbar styles */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.08); border-radius: 9999px; }
-.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); }
-
-/* Lightweight typographic helpers (responsive) */
-h1 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); font-weight: 700; }
-h2 { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; }
-p.lead { line-height: 1.7; color: var(--muted); }
-
-/* Keep globals minimal — prefer Tailwind classes in components/pages */
-
-/* Button secondary variant and badges */
-.btn-secondary {
+::-webkit-scrollbar-track {
   background: transparent;
-  color: var(--accent);
-  border: 1.5px solid rgba(37,99,235,0.25);
-  padding: 0.575rem 1.15rem;
-  transition: all 200ms;
-  cursor: pointer;
 }
-.btn-secondary:hover { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.4); }
-.dark .btn-secondary { border-color: rgba(96,165,250,0.2); }
-.dark .btn-secondary:hover { background: rgba(96,165,250,0.08); }
-
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
   border-radius: 9999px;
-  background: rgba(37,99,235,0.08);
-  color: var(--accent);
 }
-.dark .badge { background: rgba(96,165,250,0.08); color: var(--accent); }
-
-/* Form inputs */
-.form-input {
-  display: block; width: 100%;
-  border: 1.5px solid rgba(15,23,42,0.1);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 1rem;
-  font-family: inherit;
-  transition: all 220ms;
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
 }
-.form-input::placeholder { color: var(--muted); }
-.form-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
-}
-.dark .form-input { border-color: rgba(255,255,255,0.1); }
-.dark .form-input:focus { box-shadow: 0 0 0 3px rgba(96,165,250,0.1); }
-
-
-/* ------------------------------
-	 Robotic animated helpers
-	 ------------------------------ */
-
-/* Respect user motion preferences */
-@media (prefers-reduced-motion: reduce) {
-	.robotic, .robotic-hover, .scanline { animation: none !important; transition: none !important; }
-}
-
-/* subtle servo tilt - good for icons/buttons */
-@keyframes servo-tilt {
-	0% { transform: rotate(-2deg); }
-	50% { transform: rotate(2deg); }
-	100% { transform: rotate(-2deg); }
-}
-.robotic { display: inline-block; animation: servo-tilt 2s ease-in-out infinite; }
-
-/* mechanical pulse for cards */
-@keyframes mech-pulse {
-	0% { box-shadow: 0 6px 18px rgba(2,6,23,0.04); transform: translateY(0); }
-	50% { box-shadow: 0 10px 28px rgba(2,6,23,0.06); transform: translateY(-4px); }
-	100% { box-shadow: 0 6px 18px rgba(2,6,23,0.04); transform: translateY(0); }
-}
-.robotic-card { animation: mech-pulse 3.2s ease-in-out infinite; }
-
-/* scanline shimmer - overlay effect */
-@keyframes scanline {
-	0% { background-position: -200% 0; }
-	100% { background-position: 200% 0; }
-}
-.scanline {
-	position: relative; overflow: hidden;
-}
-.scanline::after {
-	content: '';
-	position: absolute; inset: 0; pointer-events: none;
-	background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0) 100%);
-	background-size: 200% 100%;
-	mix-blend-mode: overlay;
-	animation: scanline 2.2s linear infinite;
-}
-
-/* LED blink for small accents */
-@keyframes led-blink { 0%, 70% { opacity: 0.08; } 85% { opacity: 0.9; } 100% { opacity: 0.08; } }
-.led { display:inline-block; width:8px; height:8px; border-radius:9999px; background: var(--accent); box-shadow: 0 0 6px rgba(37,99,235,0.5); animation: led-blink 2.5s infinite; }
-
-/* hover-triggered micro-animations */
-.robotic-hover { transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms; }
-.robotic-hover:hover { transform: translateY(-6px) rotate(-1deg) scale(1.01); box-shadow: 0 12px 32px rgba(2,6,23,0.12); }
-
-/* Utility combos for easy use */
-.card.robotic-card.scanline { overflow: hidden; }
-
